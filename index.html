@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102b22">
+    <meta
+      name="description"
+      content="Explore the games and hourly rates at Billiards Kingdom."
+    >
+    <title>Billiards Kingdom | Play your game</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f5f1e8;
+        --muted: #b9c6bc;
+        --green: #102b22;
+        --deep-green: #091b16;
+        --panel: #17382c;
+        --line: rgb(231 239 224 / 14%);
+        --gold: #edc777;
+        --bright-green: #a7cc8f;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 80% 0%, rgb(79 115 75 / 18%), transparent 38rem),
+          var(--deep-green);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.55;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 40px));
+        margin-inline: auto;
+      }
+
+      .topbar {
+        display: flex;
+        min-height: 82px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 15px;
+        font-weight: 750;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 40px;
+        aspect-ratio: 1;
+        place-items: center;
+        border: 1px solid rgb(237 199 119 / 55%);
+        border-radius: 50%;
+        color: var(--gold);
+        font-family: Georgia, serif;
+        font-size: 19px;
+      }
+
+      .nav-link {
+        color: var(--muted);
+        font-size: 14px;
+        text-decoration-color: transparent;
+        text-underline-offset: 5px;
+        transition: color 160ms ease, text-decoration-color 160ms ease;
+      }
+
+      .nav-link:hover,
+      .nav-link:focus-visible {
+        color: var(--gold);
+        text-decoration-color: currentColor;
+      }
+
+      .hero {
+        display: grid;
+        min-height: 410px;
+        align-items: center;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+        padding-block: 72px;
+      }
+
+      .eyebrow {
+        margin: 0 0 14px;
+        color: var(--gold);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.19em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1,
+      h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 500;
+      }
+
+      h1 {
+        max-width: 620px;
+        margin-bottom: 19px;
+        font-size: clamp(46px, 7vw, 78px);
+        letter-spacing: -0.045em;
+        line-height: 0.99;
+      }
+
+      h1 span {
+        color: var(--gold);
+      }
+
+      .hero-copy {
+        max-width: 510px;
+        margin-bottom: 28px;
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 20px;
+        border: 1px solid var(--gold);
+        border-radius: 4px;
+        background: var(--gold);
+        color: #1b271b;
+        font-size: 14px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: background 160ms ease, transform 160ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+        background: #f5d997;
+      }
+
+      .hero-art {
+        position: relative;
+        display: grid;
+        min-height: 250px;
+        overflow: hidden;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50% 50% 8px 8px;
+        background:
+          radial-gradient(ellipse at center, rgb(95 137 84 / 24%), transparent 64%),
+          linear-gradient(145deg, #183a2d, #0c211a);
+      }
+
+      .hero-art::before,
+      .hero-art::after {
+        position: absolute;
+        width: 270px;
+        height: 270px;
+        border: 1px solid rgb(237 199 119 / 12%);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .hero-art::after {
+        width: 340px;
+        height: 340px;
+      }
+
+      .pool-ball {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        width: 120px;
+        aspect-ratio: 1;
+        place-items: center;
+        border: 1px solid rgb(255 255 255 / 30%);
+        border-radius: 50%;
+        background: radial-gradient(circle at 32% 25%, #f5e8c2, #e0b65f 27%, #8b6326 77%);
+        box-shadow: 0 22px 48px rgb(0 0 0 / 38%), inset -9px -12px 20px rgb(39 28 9 / 25%);
+        color: #18251b;
+        font-family: Georgia, serif;
+        font-size: 42px;
+        font-weight: 700;
+      }
+
+      .section {
+        padding-block: 65px;
+        border-top: 1px solid var(--line);
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 26px;
+      }
+
+      h2 {
+        margin-bottom: 0;
+        font-size: clamp(34px, 5vw, 48px);
+        letter-spacing: -0.035em;
+      }
+
+      .section-note {
+        margin-bottom: 4px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .board-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .board-card {
+        padding: 23px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: linear-gradient(145deg, rgb(34 70 53 / 90%), rgb(18 44 34 / 90%));
+      }
+
+      .board-card.featured {
+        border-color: rgb(237 199 119 / 50%);
+        box-shadow: inset 0 2px 0 var(--gold);
+      }
+
+      .board-number {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 17px;
+        color: var(--gold);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      .board-card h3 {
+        margin-bottom: 7px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 26px;
+        font-weight: 500;
+      }
+
+      .board-card p {
+        margin-bottom: 18px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .game-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .game-tag {
+        padding: 5px 9px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        color: #e5ecdf;
+        font-size: 11px;
+        font-weight: 650;
+      }
+
+      .rate-wrap {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: var(--panel);
+      }
+
+      .rate-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+
+      .rate-table th,
+      .rate-table td {
+        padding: 17px 22px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .rate-table th {
+        background: rgb(255 255 255 / 3%);
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .rate-table td {
+        font-size: 15px;
+      }
+
+      .rate-table tbody tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .rate {
+        color: var(--gold);
+        font-size: 18px;
+        font-weight: 750;
+        white-space: nowrap;
+      }
+
+      .rate-footnote {
+        margin: 12px 2px 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .qr-section {
+        display: grid;
+        align-items: center;
+        grid-template-columns: 1fr auto;
+        gap: 34px;
+        padding: 31px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: linear-gradient(110deg, #17382c, #10271f);
+      }
+
+      .qr-section h2 {
+        margin-bottom: 10px;
+        font-size: 36px;
+      }
+
+      .qr-section p {
+        max-width: 520px;
+        margin-bottom: 18px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .qr-image-link {
+        display: block;
+        width: 164px;
+        padding: 10px;
+        border-radius: 6px;
+        background: #fff;
+        line-height: 0;
+      }
+
+      .qr-image-link img {
+        width: 100%;
+        height: auto;
+      }
+
+      .qr-hint {
+        margin: 10px 0 0 !important;
+        color: var(--muted);
+        font-size: 11px !important;
+        text-align: center;
+      }
+
+      .qr-url {
+        display: inline-block;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        color: var(--bright-green);
+        font-size: 12px;
+      }
+
+      .contact-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--gold);
+        font-size: 17px;
+        font-weight: 750;
+        text-decoration-color: rgb(237 199 119 / 40%);
+        text-underline-offset: 5px;
+      }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding-block: 27px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      @media (max-width: 760px) {
+        .hero {
+          min-height: auto;
+          grid-template-columns: 1fr;
+          gap: 34px;
+          padding-block: 58px;
+        }
+
+        .hero-art {
+          min-height: 200px;
+          border-radius: 8px;
+        }
+
+        .pool-ball {
+          width: 96px;
+          font-size: 34px;
+        }
+
+        .section {
+          padding-block: 50px;
+        }
+
+        .board-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .board-card {
+          padding: 20px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .shell {
+          width: min(100% - 28px, 1120px);
+        }
+
+        .topbar {
+          min-height: 70px;
+        }
+
+        .brand {
+          font-size: 13px;
+        }
+
+        .brand-mark {
+          width: 36px;
+        }
+
+        .nav-link {
+          font-size: 12px;
+        }
+
+        .section-heading {
+          align-items: start;
+          flex-direction: column;
+          gap: 8px;
+        }
+
+        .rate-table th,
+        .rate-table td {
+          padding: 14px 12px;
+          font-size: 13px;
+        }
+
+        .rate {
+          font-size: 16px;
+        }
+
+        .qr-section {
+          grid-template-columns: 1fr;
+          padding: 22px;
+        }
+
+        .qr-image-link {
+          width: 152px;
+        }
+
+        footer {
+          flex-direction: column;
+          gap: 5px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="shell topbar">
+      <a class="brand" href="#" aria-label="Billiards Kingdom home">
+        <span class="brand-mark" aria-hidden="true">BK</span>
+        <span>BILLIARDS KINGDOM</span>
+      </a>
+      <a class="nav-link" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="shell hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">Your table. Your game.</p>
+          <h1 id="hero-title">Rack up a good time at <span>Billiards Kingdom.</span></h1>
+          <p class="hero-copy">
+            Bring your friends, pick your game, and enjoy time around the table.
+            Find the right board and check our simple hourly rates below.
+          </p>
+          <a class="button" href="#boards">Explore the boards</a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="pool-ball">8</div>
+        </div>
+      </section>
+
+      <section class="shell section" id="boards" aria-labelledby="boards-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Three tables, plenty of play</p>
+            <h2 id="boards-title">Choose your board</h2>
+          </div>
+          <p class="section-note">Boards A and C share the same rates.</p>
+        </div>
+        <div class="board-grid">
+          <article class="board-card">
+            <div class="board-number"><span>Board A</span><span>01</span></div>
+            <h3>Snooker &amp; billiards</h3>
+            <p>A classic table for your next friendly match.</p>
+            <div class="game-tags" aria-label="Games available">
+              <span class="game-tag">Snooker</span>
+              <span class="game-tag">Billiards</span>
+            </div>
+          </article>
+          <article class="board-card featured">
+            <div class="board-number"><span>Board B</span><span>02</span></div>
+            <h3>All three games</h3>
+            <p>Pick your favourite and get the game going.</p>
+            <div class="game-tags" aria-label="Games available">
+              <span class="game-tag">8-ball pool</span>
+              <span class="game-tag">Snooker</span>
+              <span class="game-tag">Billiards</span>
+            </div>
+          </article>
+          <article class="board-card">
+            <div class="board-number"><span>Board C</span><span>03</span></div>
+            <h3>All three games</h3>
+            <p>More ways to play, with the same rates as Board A.</p>
+            <div class="game-tags" aria-label="Games available">
+              <span class="game-tag">8-ball pool</span>
+              <span class="game-tag">Snooker</span>
+              <span class="game-tag">Billiards</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="shell section" id="rates" aria-labelledby="rates-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Straightforward pricing</p>
+            <h2 id="rates-title">Hourly rates</h2>
+          </div>
+          <p class="section-note">Same price for every game on that board.</p>
+        </div>
+        <div class="rate-wrap">
+          <table class="rate-table">
+            <thead>
+              <tr>
+                <th scope="col">Players</th>
+                <th scope="col">Boards A &amp; C</th>
+                <th scope="col">Board B</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1 player</td>
+                <td class="rate">₹250 <span>/ hour</span></td>
+                <td class="rate">₹200 <span>/ hour</span></td>
+              </tr>
+              <tr>
+                <td>2 players</td>
+                <td class="rate">₹250 <span>/ hour</span></td>
+                <td class="rate">₹200 <span>/ hour</span></td>
+              </tr>
+              <tr>
+                <td>3–4 players</td>
+                <td class="rate">₹300 <span>/ hour</span></td>
+                <td class="rate">₹250 <span>/ hour</span></td>
+              </tr>
+              <tr>
+                <td>5–6 players</td>
+                <td class="rate">₹350 <span>/ hour</span></td>
+                <td class="rate">₹300 <span>/ hour</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="rate-footnote">Rates are per board, per hour.</p>
+      </section>
+
+      <section class="shell section" aria-labelledby="qr-title">
+        <div class="qr-section">
+          <div>
+            <p class="eyebrow">Keep us close</p>
+            <h2 id="qr-title">Scan to visit</h2>
+            <p>
+              Save this QR code and put it up in the shop so guests can open
+              Billiards Kingdom on their phones.
+            </p>
+            <a class="qr-url" id="site-link" href="https://ramana3475-creator.github.io/billiards-kingdom/">
+              billiards-kingdom
+            </a>
+          </div>
+          <div>
+            <a
+              class="qr-image-link"
+              id="qr-link"
+              href="https://api.qrserver.com/v1/create-qr-code/?size=512x512&amp;margin=12&amp;data=https%3A%2F%2Framana3475-creator.github.io%2Fbilliards-kingdom%2F"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open the Billiards Kingdom website QR code"
+            >
+              <img
+                id="qr-image"
+                src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&amp;margin=12&amp;data=https%3A%2F%2Framana3475-creator.github.io%2Fbilliards-kingdom%2F"
+                width="256"
+                height="256"
+                alt="QR code linking to the Billiards Kingdom website"
+                loading="lazy"
+              >
+            </a>
+            <p class="qr-hint">Open the QR image to save or print it.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="shell section" id="contact" aria-labelledby="contact-title">
+        <p class="eyebrow">Get in touch</p>
+        <h2 id="contact-title">Call the shop</h2>
+        <p class="section-note">Questions? Give Billiards Kingdom a call.</p>
+        <a class="contact-link" href="tel:+919791525959" aria-label="Call Billiards Kingdom at 97915 25959">
+          <span aria-hidden="true">☎</span>
+          <span>97915 25959</span>
+        </a>
+      </section>
+    </main>
+
+    <footer class="shell">
+      <span>© <span id="year"></span> Billiards Kingdom</span>
+      <a class="nav-link" href="#rates">Good games start here.</a>
+    </footer>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
