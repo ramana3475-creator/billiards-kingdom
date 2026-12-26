@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Billiards Kingdom | Smart Billing</title>
+<style>
+:root{--gold:#e7b943;--bg:#101114;--panel:#1b1d22;--muted:#aeb3bd;--line:#30343d;--green:#54c78a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f7f8;font:16px/1.45 system-ui,Arial,sans-serif}
+header{text-align:center;padding:25px 16px 20px;background:linear-gradient(135deg,#17191e,#28231a);border-bottom:1px solid var(--line)}
+h1{margin:3px 0;color:var(--gold);letter-spacing:2px;font-size:clamp(25px,6vw,38px)}header p,.muted{color:var(--muted)}main{max-width:1000px;margin:22px auto;padding:0 14px 40px}
+.notice{background:#292516;border:1px solid #665321;color:#f6df9c;padding:12px;border-radius:12px;font-size:14px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+h2{font-size:19px;margin:0 0 12px}.muted{font-size:14px}.field{display:block;margin:12px 0 5px;color:#d9dce2;font-size:14px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#111318;color:white;font-size:16px}
+button{border:0;border-radius:10px;padding:12px 15px;font-size:15px;font-weight:700;cursor:pointer}.primary{background:var(--gold);color:#17130a;width:100%;margin-top:12px}.stop{background:#d85c5c;color:white;width:100%;margin-top:12px}.secondary{background:#30343d;color:white}
+.qrs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.qrbox{text-align:center;background:white;color:#151515;border-radius:12px;padding:12px;min-width:0}.qrbox img{width:min(100%,170px);display:block;margin:8px auto}.qrbox small{color:#555;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line)}th{color:var(--gold)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.session{padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:10px}.session strong{color:var(--gold)}
+.bill{font-size:34px;font-weight:850;color:var(--green)}.footer{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}.footer a{color:var(--gold)}
+@media(max-width:420px){.qrs{grid-template-columns:1fr}}
+</style></head><body>
+<header><div style="font-size:25px;color:#e7b943">♛</div><h1>BILLIARDS KINGDOM</h1><p>Madurai · Smart Timer & Billing</p></header>
+<main>
+<div class="notice"><b>Important:</b> This starter version stores sessions only in the browser/device where they are started. To scan START on one phone and STOP on another, the site needs a shared online database. Host the website online before sharing its QR codes.</div>
+<div class="grid">
+<section class="card"><h2>Official hourly rates</h2><p class="muted">Rates are automatically selected by table and player count.</p>
+<b>Tables A & C</b><table><tr><th>Players</th><th>Per hour</th></tr><tr><td>1</td><td>₹250</td></tr><tr><td>2</td><td>₹250</td></tr><tr><td>3–4</td><td>₹300</td></tr><tr><td>5–6</td><td>₹350</td></tr></table><br>
+<b>Table B</b><table><tr><th>Players</th><th>Per hour</th></tr><tr><td>1</td><td>₹200</td></tr><tr><td>2</td><td>₹200</td></tr><tr><td>3–4</td><td>₹250</td></tr><tr><td>5–6</td><td>₹300</td></tr></table></section>
+<section class="card"><h2>Start & stop QR codes</h2><p class="muted">These point to this website's START and STOP screens. They become shareable after hosting online.</p><div class="qrs">
+<div class="qrbox"><b>START SESSION</b><img id="startQR" alt="Start QR"><small id="startURL"></small></div>
+<div class="qrbox"><b>STOP SESSION</b><img id="stopQR" alt="Stop QR"><small id="stopURL"></small></div></div></section></div>
+<div class="grid">
+<section class="card" id="startPanel"><h2>Start a game</h2>
+<label class="field" for="startTable">Table</label><select id="startTable"><option value="A">Table A</option><option value="B">Table B</option><option value="C">Table C</option></select>
+<label class="field" for="game">Game</label><select id="game"><option>Snooker</option><option>Billiards</option><option>8 Ball</option></select>
+<label class="field" for="players">Number of players</label><select id="players"><option value="1">1 player</option><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option></select>
+<div class="row"><span>Hourly rate</span><b id="ratePreview">₹250 / hour</b></div><button class="primary" id="startBtn">Start timer</button><p class="muted" id="startMessage" aria-live="polite"></p></section>
+<section class="card" id="stopPanel"><h2>Stop game & calculate bill</h2><label class="field" for="stopTable">Choose table</label><select id="stopTable"><option value="A">Table A</option><option value="B">Table B</option><option value="C">Table C</option></select><button class="stop" id="stopBtn">Stop timer & calculate bill</button><div id="billResult" aria-live="polite"></div></section></div>
+<section class="card"><h2>Active sessions on this device</h2><div id="activeList" class="muted">No active sessions.</div></section>
+<div class="footer">Billiards Kingdom · Madurai<br>Contact: <a href="tel:9791525959">97915 25959</a></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const rates={A:{1:250,2:250,3:300,4:300,5:350,6:350},B:{1:200,2:200,3:250,4:250,5:300,6:300},C:{1:250,2:250,3:300,4:300,5:350,6:350}};
+let sessions=JSON.parse(localStorage.getItem('bk_sessions_v2')||'{}');
+function save(){localStorage.setItem('bk_sessions_v2',JSON.stringify(sessions))}
+function getRate(){return rates[$('startTable').value][Number($('players').value)]}
+function updateRate(){$('ratePreview').textContent='₹'+getRate()+' / hour'}
+function renderQR(){const base=location.href.split('?')[0].split('#')[0],start=base+'?action=start',stop=base+'?action=stop';
+$('startQR').src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(start);
+$('stopQR').src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(stop);$('startURL').textContent=start;$('stopURL').textContent=stop}
+function renderSessions(){const entries=Object.entries(sessions);$('activeList').innerHTML=entries.length?entries.map(([t,s])=>`<div class="session"><strong>Table ${t}</strong> · ${s.game} · ${s.players} player(s)<br><span class="muted">₹${s.rate}/hour · Started ${new Date(s.started).toLocaleString()}</span></div>`).join(''):'No active sessions.'}
+function startSession(){const table=$('startTable').value,players=Number($('players').value),game=$('game').value,rate=getRate();
+if(game==='8 Ball'&&table!=='B'){$('startMessage').textContent='8 Ball is available on Table B only.';return}
+if(sessions[table]){$('startMessage').textContent='Table '+table+' already has an active session. Stop it first.';return}
+sessions[table]={players,game,rate,started:Date.now()};save();renderSessions();$('startMessage').textContent=`Timer started: Table ${table}, ${game}, ${players} player(s), ₹${rate}/hour.`}
+function stopSession(){const table=$('stopTable').value,s=sessions[table];if(!s){$('billResult').innerHTML='<p class="muted">No active session found for Table '+table+'.</p>';return}
+const ended=Date.now(),elapsed=Math.max(0,ended-s.started),totalSeconds=Math.floor(elapsed/1000),minutes=Math.floor(totalSeconds/60),amount=Math.round((elapsed/3600000*s.rate)*100)/100;
+const hh=Math.floor(minutes/60),mm=minutes%60,ss=totalSeconds%60;
+$('billResult').innerHTML=`<div class="session"><div class="muted">TOTAL BILL · TABLE ${table}</div><div class="bill">₹${amount.toFixed(2)}</div><div class="row"><span>Game</span><b>${s.game}</b></div><div class="row"><span>Players</span><b>${s.players}</b></div><div class="row"><span>Rate per hour</span><b>₹${s.rate}</b></div><div class="row"><span>Playing time</span><b>${hh}h ${mm}m ${ss}s</b></div><div class="row"><span>Started</span><b>${new Date(s.started).toLocaleTimeString()}</b></div><div class="row"><span>Stopped</span><b>${new Date(ended).toLocaleTimeString()}</b></div><button class="secondary" style="width:100%;margin-top:10px" onclick="window.print()">Print bill</button></div>`;
+delete sessions[table];save();renderSessions()}
+$('startTable').addEventListener('change',()=>{if($('startTable').value!=='B'&&$('game').value==='8 Ball')$('game').value='Snooker';updateRate()});
+$('players').addEventListener('change',updateRate);$('game').addEventListener('change',()=>{if($('game').value==='8 Ball'&&$('startTable').value!=='B')$('startTable').value='B';updateRate()});
+$('startBtn').addEventListener('click',startSession);$('stopBtn').addEventListener('click',stopSession);
+updateRate();renderQR();renderSessions();const action=new URLSearchParams(location.search).get('action');
+if(action==='start')$('startPanel').scrollIntoView({behavior:'smooth'});if(action==='stop')$('stopPanel').scrollIntoView({behavior:'smooth'});
+</script></body></html>
